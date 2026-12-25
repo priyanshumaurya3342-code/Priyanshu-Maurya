@@ -1,0 +1,6 @@
+{
+  "name": "PRAQNI AI",
+  "description": "Bilingual Hindi and English AI assistant with voice input, streaming Gemini responses, context-aware follow-ups, and saved chat history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

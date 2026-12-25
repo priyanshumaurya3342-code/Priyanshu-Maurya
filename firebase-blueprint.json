@@ -1,0 +1,98 @@
+{
+  "entities": {
+    "Conversation": {
+      "title": "Conversation",
+      "description": "A persistent AI chat session owned by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID of the user who owns this conversation."
+        },
+        "title": {
+          "type": "string",
+          "description": "Concise title derived from the first user prompt."
+        },
+        "lastMessagePreview": {
+          "type": "string",
+          "description": "Truncated preview of the most recent message in the chat."
+        },
+        "languagePreference": {
+          "type": "string",
+          "enum": ["auto", "en", "hi"],
+          "description": "Preferred reply language mode for this chat session."
+        },
+        "messageCount": {
+          "type": "integer",
+          "description": "Total number of messages stored in this conversation."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last activity timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "lastMessagePreview",
+        "languagePreference",
+        "messageCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "An individual immutable user or assistant turn within a conversation.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID of the owning user for multi-tenant isolation."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "model"],
+          "description": "Speaker role matching Gemini chat history semantics."
+        },
+        "text": {
+          "type": "string",
+          "description": "Message body text in English, Hindi, or mixed script."
+        },
+        "inputSource": {
+          "type": "string",
+          "enum": ["text", "voice"],
+          "description": "Whether the prompt was typed or dictated via voice input."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp written with FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "role",
+        "text",
+        "inputSource",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Per-user chat conversation metadata ordered by updatedAt descending."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Immutable chronological chat messages belonging to a conversation."
+    }
+  }
+}

@@ -1,0 +1,45 @@
+package com.example.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// Brand Signature Accents (Electric Cobalt-Indigo + Warm Saffron-Amber)
+val PraqniIndigo = Color(0xFF3B5BFD)
+val PraqniIndigoLight = Color(0xFF7C9BFF)
+val PraqniIndigoDark = Color(0xFF2841C9)
+val PraqniCyan = Color(0xFF56CCF2)
+val PraqniSaffron = Color(0xFFE6900C)
+val PraqniSaffronLight = Color(0xFFF5B14C)
+
+// Light Theme — Warm Alabaster Editorial
+val LightCanvas = Color(0xFFFBFBF9)
+val LightSurface = Color(0xFFFFFFFF)
+val LightSurfaceContainer = Color(0xFFF2F2EE)
+val LightSurfaceElevated = Color(0xFFEBEBE5)
+val LightOutline = Color(0xFFE0E0D8)
+val LightOutlineVariant = Color(0xFFEBEBE3)
+val LightInk = Color(0xFF141418)
+val LightInkSecondary = Color(0xFF585A66)
+val LightUserBubble = Color(0xFFE9EEFF)
+val LightUserBubbleInk = Color(0xFF14204A)
+val LightCodeBg = Color(0xFF151822)
+val LightCodeHeader = Color(0xFF1E2230)
+val LightCodeInk = Color(0xFFE8ECF7)
+val LightError = Color(0xFFC62828)
+val LightErrorContainer = Color(0xFFFDECEA)
+
+// Dark Theme — Deep Obsidian Luxury
+val DarkCanvas = Color(0xFF0E0F14)
+val DarkSurface = Color(0xFF15171F)
+val DarkSurfaceContainer = Color(0xFF1C1F2A)
+val DarkSurfaceElevated = Color(0xFF242836)
+val DarkOutline = Color(0xFF2E3345)
+val DarkOutlineVariant = Color(0xFF232735)
+val DarkInk = Color(0xFFF3F4F8)
+val DarkInkSecondary = Color(0xFF9EA4B8)
+val DarkUserBubble = Color(0xFF212B4A)
+val DarkUserBubbleInk = Color(0xFFEDF1FF)
+val DarkCodeBg = Color(0xFF0A0C12)
+val DarkCodeHeader = Color(0xFF171B26)
+val DarkCodeInk = Color(0xFFE8ECF7)
+val DarkError = Color(0xFFFF8A80)
+val DarkErrorContainer = Color(0xFF3A1A1D)
